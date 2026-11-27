@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adnan Tukur Muhammad</title>
+<meta name="description" content="Adnan Tukur Muhammad (Atma), full-stack JavaScript developer in Kano, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an indigo hero (Kano's Kofar Mata dye pits) with a saffron accent drawn from the portrait, then quiet light sections on a two-column grid. */
+:root{
+  --indigo:#16213F;
+  --indigo-2:#22325C;
+  --saffron:#FF8A00;
+  --saffron-ink:#B35A00;
+  --paper:#F4F5F8;
+  --card:#FFFFFF;
+  --ink:#1B2133;
+  --muted:#545C70;
+  --line:#DADDE5;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--saffron-ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--saffron);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+.nav{background:var(--indigo);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;color:#fff;text-decoration:none;letter-spacing:-0.01em}
+.brand span{color:var(--saffron)}
+.nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;flex-wrap:wrap}
+.nav a.link{color:#D7DCEA;text-decoration:none;font-size:15px}
+.nav a.link:hover{color:#fff}
+
+/* Hero */
+.hero{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;
+  background:repeating-radial-gradient(circle, rgba(255,255,255,0.07) 0 2px, transparent 2px 26px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:72px;position:relative}
+.eyebrow{font-family:var(--mono);font-size:14px;color:var(--saffron);letter-spacing:0.02em;margin:0 0 18px}
+.hero h1{font-size:clamp(42px,6.2vw,76px);font-weight:800;letter-spacing:-0.025em}
+.hero h1 em{font-style:normal;color:var(--saffron)}
+.lede{font-size:19px;color:#D7DCEA;max-width:34em;margin:22px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn.primary{background:var(--saffron);color:var(--indigo)}
+.btn.primary:hover{background:#FFA033}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,0.35)}
+.btn.ghost:hover{border-color:#fff}
+
+.portrait{position:relative;justify-self:center;width:min(360px,100%)}
+.portrait .disc{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--saffron);border:6px solid rgba(255,255,255,0.9)}
+.portrait .disc img{width:100%;height:100%;object-fit:cover;transform:scale(1.07)}
+.code{position:relative;margin:-56px 0 0 -40px;background:#0E1630;border:1px solid var(--indigo-2);border-radius:14px;padding:16px 18px;font:400 13.5px/1.65 var(--mono);color:#C9D1E6;box-shadow:0 18px 40px rgba(0,0,0,0.35);overflow-x:auto}
+.code .k{color:#FF9F40}.code .s{color:#9FD49A}.code .p{color:#8FA0C8}.code .b{color:#7CC4FF}
+
+/* Sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sec-head .num{font-family:var(--mono);font-size:14px;color:var(--saffron-ink)}
+.sec-head h2{font-size:clamp(28px,3.4vw,38px);font-weight:700;letter-spacing:-0.015em}
+
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);gap:48px}
+.about p{margin:0 0 16px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;gap:14px}
+.facts li{display:grid;gap:2px}
+.facts .l{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.facts .v{font-weight:500}
+
+.roles{display:grid;gap:0}
+.role{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.role:first-child{border-top:0;padding-top:0}
+.role .when{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:4px}
+.role h3{font-size:22px;font-weight:700}
+.role .org{color:var(--saffron-ink);font-weight:600;margin:2px 0 10px}
+.role ul{margin:0;padding-left:20px;color:var(--ink)}
+.role li{margin:4px 0}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card.feature{grid-column:span 2;background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.card.feature p{color:#D7DCEA}
+.card.wide{grid-column:span 3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;list-style:none;padding-left:0}
+.tags li{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:999px;background:#EEF0F5;color:var(--muted)}
+.card.feature .tags li{background:rgba(255,255,255,0.1);color:#E4E8F3}
+
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.skills h3{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--saffron-ink);margin-bottom:10px}
+.skills ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+
+.contact{background:var(--indigo);color:#fff}
+.contact .sec-head{border-color:rgba(255,255,255,0.18)}
+.contact .sec-head .num{color:var(--saffron)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:48px;align-items:start}
+.contact p.big{font-family:var(--display);font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2;margin:0 0 24px}
+.contact dl{margin:0;display:grid;gap:16px}
+.contact dt{font-family:var(--mono);font-size:13px;color:#AEB7D0}
+.contact dd{margin:2px 0 0;font-size:18px}
+.contact dd a{color:#fff}
+.copy-note{font-size:14px;color:var(--saffron);min-height:1.4em;margin:10px 0 0}
+
+footer{background:var(--indigo);color:#AEB7D0;font-size:14px;border-top:1px solid rgba(255,255,255,0.1)}
+footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Load sequence */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.4s}.d5{animation-delay:.55s}
+@media (prefers-reduced-motion: reduce){.rise{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero .wrap,.about,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .portrait{order:-1;width:min(300px,100%)}
+  .code{margin:-40px 0 0 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.wide{grid-column:span 2}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .card.feature,.card.wide{grid-column:auto}
+  .role{grid-template-columns:minmax(0,1fr);gap:6px}
+  section{padding:56px 0}
+  .nav ul{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Atma<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="#about">About</a></li>
+        <li><a class="link" href="#experience">Experience</a></li>
+        <li><a class="link" href="#work">Work</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow rise d1">Kano, Nigeria · Open to remote freelance work</p>
+        <h1 class="rise d2">Adnan Tukur Muhammad. I build web apps in <em>plain JavaScript</em>.</h1>
+        <p class="lede rise d3">Full-stack developer with four years of experience building admin dashboards, role-based SaaS products and the data tools that keep small businesses running.</p>
+        <div class="actions rise d4">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="#work">See my work</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/adnan-tukur-571560271">LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait rise d3">
+        <div class="disc"><img src="atma.jpg" alt="Portrait of Adnan Tukur Muhammad wearing a white kaftan and an embroidered cap" width="640" height="640"></div>
+        <pre class="code rise d5" aria-label="Profile summary written as a JavaScript object"><span class="k">const</span> atma = {
+  role: <span class="s">"Full-stack developer"</span>,
+  based: <span class="s">"Kano · WAT (UTC+1)"</span>,
+  stack: [<span class="s">"JS"</span>, <span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"Python"</span>],
+  built: [<span class="s">"AtmaStitch"</span>, <span class="s">"Atma Suite"</span>],
+  available: <span class="b">true</span>,
+};</pre>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>About</h2></div>
+      <div class="about">
+        <div>
+          <p>I'm Atma, a software engineer from Kano. I write framework-free JavaScript by choice: knowing what the browser does underneath makes me quick in any framework a team already uses.</p>
+          <p>Most of my work sits where software meets a real business. I founded AtmaStitch, a management platform for tailoring businesses, and I'm CTO at Sauki Singa Stores, where I develop the company's ERP and turn messy spreadsheets into clean, validated data and reports people can trust. I also built Atma Suite, my own business management software.</p>
+          <p>I graduated in 2026 with a BSc in Software Engineering from Skyline University Nigeria.</p>
+        </div>
+        <ul class="facts" aria-label="Quick facts">
+          <li><span class="l">Focus</span><span class="v">Web apps, dashboards, data import and validation</span></li>
+          <li><span class="l">Experience</span><span class="v">About 4 years</span></li>
+          <li><span class="l">Location</span><span class="v">Kano, Nigeria (WAT, UTC+1)</span></li>
+          <li><span class="l">Languages</span><span class="v">English, Hausa</span></li>
+          <li><span class="l">Availability</span><span class="v">Open to remote freelance projects</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>Experience</h2></div>
+      <div class="roles">
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Founder &amp; Lead Developer</h3>
+            <p class="org">AtmaStitch</p>
+            <ul>
+              <li>Built a role-based SaaS platform for tailoring businesses, with separate admin and staff interfaces.</li>
+              <li>Designed the role and permission model so each user sees only the tools for their job.</li>
+              <li>Built responsive dashboards for orders, customers and day-to-day operations.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Creator &amp; Developer</h3>
+            <p class="org">Atma Suite</p>
+            <ul>
+              <li>Designed and built Atma Suite, my own business management (ERP) software product.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Chief Technology Officer</h3>
+            <p class="org">Sauki Singa Stores</p>
+            <ul>
+              <li>Develop the company's ERP system, covering purchasing, invoicing, suppliers, inventory, returns and weekly and monthly reports.</li>
+              <li>Converted a 1,114-row inventory export into a validated CSV import, with auto-generated unique SKUs, inferred categories and normalised units.</li>
+              <li>Found and fixed formula and date-logic errors across 970+ rows, and added colour-coded checks so problems are easy to spot.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Founder</h3>
+            <p class="org">BIKA Technologies Limited</p>
+            <ul>
+              <li>Leading product design for a motorbike delivery platform in Kano, with customer, rider, provider and admin apps.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Remote</div>
+          <div>
+            <h3>Front-End Developer</h3>
+            <p class="org">Freelance</p>
+            <ul>
+              <li>Built responsive websites and web interfaces for clients, including a complete storefront for a textile business.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>Selected work</h2></div>
+      <div class="grid">
+        <article class="card feature">
+          <h3>AtmaStitch</h3>
+          <p>A role-based business management platform for tailoring shops. Owners, managers and staff each get their own view of orders, customers, measurements and daily operations. It was also my final-year project.</p>
+          <ul class="tags"><li>JavaScript</li><li>SaaS</li><li>Roles &amp; permissions</li><li>Dashboards</li></ul>
+        </article>
+        <article class="card">
+          <h3>Atma Suite</h3>
+          <p>My own business management (ERP) software, designed and built from the ground up.</p>
+          <ul class="tags"><li>ERP</li><li>JavaScript</li><li>Product</li></ul>
+        </article>
+        <article class="card">
+          <h3>Sauki Singa ERP</h3>
+          <p>The ERP I develop for Sauki Singa Stores: purchasing, invoicing, suppliers, inventory, returns and reporting, with a validated import of 1,114 inventory items.</p>
+          <ul class="tags"><li>ERP</li><li>Inventory</li><li>Data validation</li><li>Reporting</li></ul>
+        </article>
+        <article class="card">
+          <h3>AHSAN Smart Surveillance</h3>
+          <p>Motion-triggered recording with YOLOv8 object detection, Telegram alerts and a mobile-friendly live dashboard.</p>
+          <ul class="tags"><li>Python</li><li>Flask</li><li>YOLOv8</li><li>ESP32-S3</li></ul>
+        </article>
+        <article class="card">
+          <h3>AI Fire Detection</h3>
+          <p>Combines camera, gas and temperature readings to detect fire, with SMS alerts and a live video stream.</p>
+          <ul class="tags"><li>ESP32-S3</li><li>Sensors</li><li>GSM</li></ul>
+        </article>
+        <article class="card wide">
+          <h3>ATMA TEXTILES</h3>
+          <p>A self-contained, responsive storefront for premium brocade fabrics, with a design catalogue and one-tap WhatsApp ordering.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Skills</h2></div>
+      <div class="skills">
+        <div><h3>Front end</h3><ul><li>JavaScript (ES6+)</li><li>HTML5 &amp; CSS3</li><li>DOM APIs</li><li>Responsive layouts</li></ul></div>
+        <div><h3>Back end</h3><ul><li>Python &amp; Flask</li><li>REST APIs</li><li>Telegram Bot API</li></ul></div>
+        <div><h3>Data</h3><ul><li>Excel &amp; CSV import</li><li>Cleaning &amp; validation</li><li>Reporting dashboards</li></ul></div>
+        <div><h3>Other</h3><ul><li>C# &amp; Unity</li><li>ESP32 / IoT</li><li>Git</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>Education</h2></div>
+      <div class="edu">
+        <article class="card">
+          <h3>BSc Software Engineering</h3>
+          <p>Skyline University Nigeria, Kano · 2026</p>
+        </article>
+        <article class="card">
+          <h3>ICDL Profile Certificate</h3>
+          <p>ICDL Africa · Computer &amp; Online Essentials (2023) · Big Data (2026)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
+      <div class="contact-grid">
+        <div>
+          <p class="big">Have a project in mind? Let's talk about it.</p>
+          <button class="btn primary" id="copy-email" type="button">Copy email address</button>
+          <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
+        </div>
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:adnantukur04@gmail.com">adnantukur04@gmail.com</a></dd></div>
+          <div><dt>Phone / WhatsApp</dt><dd><a href="tel:+2349015975253">+234 901 597 5253</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/adnan-tukur-571560271">in/adnan-tukur-571560271</a></dd></div>
+          <div><dt>Based in</dt><dd>Kano, Nigeria</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adnan Tukur Muhammad</span>
+    <span>Built by hand in HTML, CSS and JavaScript</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('copy-email');
+  var note=document.getElementById('copy-note');
+  var email='adnantukur04@gmail.com';
+  btn.addEventListener('click',function(){
+    var done=function(){note.textContent='Copied: '+email;};
+    var fail=function(){note.textContent='Copy failed. Select the address on the right instead.';};
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,fail);}
+      else{fail();}
+    }catch(e){fail();}
+  });
+})();
+</script>
+</body>
+</html>
