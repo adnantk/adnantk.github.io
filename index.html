@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adnan Tukur Muhammad</title>
-<meta name="description" content="Adnan Tukur Muhammad (Atma), full-stack developer in Kano, Nigeria: React, TypeScript, Node.js, PostgreSQL and React Native.">
+<meta name="description" content="Adnan Tukur Muhammad (Atma), full-stack developer in Kano, Nigeria. I build ERPs, delivery platforms, dashboards and mobile apps with React, TypeScript, Node.js, PostgreSQL and React Native.">
+<link rel="canonical" href="https://adnantk.github.io/">
+<meta name="theme-color" content="#16213F">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Adnan Tukur Muhammad · Full-stack developer">
+<meta property="og:description" content="ERPs, delivery platforms and mobile apps with React, TypeScript, Node.js and PostgreSQL. Based in Kano, Nigeria; open to remote freelance work.">
+<meta property="og:url" content="https://adnantk.github.io/">
+<meta property="og:image" content="https://adnantk.github.io/atma.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316213F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='34' fill='%23FF8A00'%3EA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Adnan Tukur Muhammad","alternateName":"Atma","jobTitle":"Full-stack developer","url":"https://adnantk.github.io/","image":"https://adnantk.github.io/atma.jpg","email":"mailto:adnantukur04@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kano","addressCountry":"NG"},"alumniOf":"Skyline University Nigeria","sameAs":["https://www.linkedin.com/in/adnan-tukur-571560271"],"knowsAbout":["React","TypeScript","Node.js","PostgreSQL","React Native","ERP systems"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -115,6 +127,39 @@ section{padding:72px 0}
 .contact dd a{color:#fff}
 .copy-note{font-size:14px;color:var(--saffron);min-height:1.4em;margin:10px 0 0}
 
+/* Skip link */
+.skip{position:absolute;left:16px;top:-60px;background:var(--saffron);color:var(--indigo);padding:10px 16px;border-radius:8px;font-weight:600;z-index:10;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Services */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.service{border-top:3px solid var(--indigo);padding-top:16px}
+.service .n{font-family:var(--mono);font-size:13px;color:var(--saffron-ink)}
+.service h3{font-size:20px;font-weight:700;margin:6px 0 8px}
+.service p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* Case studies */
+.cases{display:grid;gap:28px;margin-bottom:28px}
+.case{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,0.7fr);gap:40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px}
+.case .kicker{font-family:var(--mono);font-size:13px;color:var(--saffron-ink);margin:0 0 8px}
+.case h3{font-size:clamp(28px,3.2vw,36px);font-weight:800;letter-spacing:-0.02em}
+.case .problem{font-size:18px;color:var(--muted);margin:12px 0 20px;max-width:58ch}
+.case h4{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px}
+.built{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.built li{position:relative;padding-left:22px}
+.built li::before{content:"";position:absolute;left:0;top:0.62em;width:9px;height:9px;border-radius:2px;background:var(--saffron)}
+.arch{display:flex;flex-direction:column;gap:6px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.arch .cap{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.node{border:1.5px solid var(--indigo);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.35;background:var(--card)}
+.node b{display:block;font-weight:600}
+.node span{color:var(--muted);font-size:13.5px}
+.node.dark{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.node.dark span{color:#C9D1E6}
+.node-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.node-row .node{padding:8px;text-align:center;font-size:13.5px}
+.down{text-align:center;color:var(--saffron-ink);font-size:16px;line-height:1}
+.case .tags{margin-top:20px}
+
 footer{background:var(--indigo);color:#AEB7D0;font-size:14px;border-top:1px solid rgba(255,255,255,0.1)}
 footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -129,13 +174,16 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
   .portrait{order:-1;width:min(300px,100%)}
   .code{margin:-40px 0 0 0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case{grid-template-columns:minmax(0,1fr);padding:26px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card.wide{grid-column:span 2}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:600px){
   body{font-size:16px}
   .wrap{padding:0 18px}
-  .grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .grid,.edu,.services{grid-template-columns:minmax(0,1fr)}
+  .case{padding:20px}
   .card.feature,.card.wide{grid-column:auto}
   .role{grid-template-columns:minmax(0,1fr);gap:6px}
   section{padding:56px 0}
@@ -145,14 +193,15 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 </head>
 <body>
 
+<a class="skip" href="#about">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Atma<span>.</span></a>
     <nav aria-label="Main">
       <ul>
-        <li><a class="link" href="#about">About</a></li>
-        <li><a class="link" href="#experience">Experience</a></li>
+        <li><a class="link" href="#services">Services</a></li>
         <li><a class="link" href="#work">Work</a></li>
+        <li><a class="link" href="#experience">Experience</a></li>
         <li><a class="link" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -173,7 +222,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
         </div>
       </div>
       <div class="portrait rise d3">
-        <div class="disc"><img src="atma.jpg" alt="Portrait of Adnan Tukur Muhammad wearing a white kaftan and an embroidered cap" width="640" height="640"></div>
+        <div class="disc"><img src="atma.jpg" fetchpriority="high" alt="Portrait of Adnan Tukur Muhammad wearing a white kaftan and an embroidered cap" width="640" height="640"></div>
         <pre class="code rise d5" aria-label="Profile summary written as a JavaScript object"><span class="k">const</span> atma = {
   role: <span class="s">"Full-stack developer"</span>,
   based: <span class="s">"Kano · WAT (UTC+1)"</span>,
@@ -205,67 +254,14 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
     </div>
   </section>
 
-  <section id="experience" style="padding-top:0">
+  <section id="services" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><span class="num">02</span><h2>Experience</h2></div>
-      <div class="roles">
-        <article class="role">
-          <div class="when">Present</div>
-          <div>
-            <h3>Founder &amp; Lead Developer</h3>
-            <p class="org">AtmaStitch</p>
-            <ul>
-              <li>Built a role-based SaaS platform for tailoring businesses, with separate admin and staff interfaces.</li>
-              <li>Designed the role and permission model so each user sees only the tools for their job.</li>
-              <li>Built responsive dashboards for orders, customers and day-to-day operations.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="role">
-          <div class="when">Present</div>
-          <div>
-            <h3>Creator &amp; Developer</h3>
-            <p class="org">Atma Suite</p>
-            <ul>
-              <li>Designed and built a multi-store, multi-tenant ERP covering POS, FIFO inventory, purchases, finance, HR, payroll, approvals and audit trails.</li>
-              <li>React, TypeScript and Vite front end as an installable PWA; Node.js, Express, PostgreSQL and Redis API with live updates over Socket.IO.</li>
-              <li>POS keeps selling offline and syncs when the server returns; stores can run on a local LAN server with cloud backup.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="role">
-          <div class="when">Present</div>
-          <div>
-            <h3>Chief Technology Officer</h3>
-            <p class="org">Sauki Singa Stores</p>
-            <ul>
-              <li>Develop the company's ERP system, covering purchasing, invoicing, suppliers, inventory, returns and weekly and monthly reports.</li>
-              <li>Converted a 1,114-row inventory export into a validated CSV import, with auto-generated unique SKUs, inferred categories and normalised units.</li>
-              <li>Found and fixed formula and date-logic errors across 970+ rows, and added colour-coded checks so problems are easy to spot.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="role">
-          <div class="when">Present</div>
-          <div>
-            <h3>Founder</h3>
-            <p class="org">BIKA Technologies Limited</p>
-            <ul>
-              <li>Building a motorbike delivery platform for Kano: a React Native (Expo) app for customers and riders, plus React admin and fleet-provider dashboards.</li>
-              <li>One shared Node.js, Express, PostgreSQL and Redis API with live rider tracking and dispatch over Socket.IO, wallet payouts and KYC uploads.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="role">
-          <div class="when">Remote</div>
-          <div>
-            <h3>Front-End Developer</h3>
-            <p class="org">Freelance</p>
-            <ul>
-              <li>Built responsive websites and web interfaces for clients, including a complete storefront for a textile business.</li>
-            </ul>
-          </div>
-        </article>
+      <div class="sec-head"><span class="num">02</span><h2>What I can build for you</h2></div>
+      <div class="services">
+        <div class="service"><span class="n">ERP</span><h3>Business systems</h3><p>Inventory, sales, purchasing, HR and payroll in one system, with roles, approvals and an audit trail.</p></div>
+        <div class="service"><span class="n">ADMIN</span><h3>Dashboards &amp; admin tools</h3><p>Internal tools your team uses every day to manage records, review content and see what's happening.</p></div>
+        <div class="service"><span class="n">MOBILE</span><h3>Mobile apps</h3><p>React Native apps for iOS and Android, with live tracking, payments and offline-friendly flows.</p></div>
+        <div class="service"><span class="n">DATA</span><h3>Data import &amp; clean-up</h3><p>Turning Excel and CSV files into clean, validated records, with checks that flag errors before they spread.</p></div>
       </div>
     </div>
   </section>
@@ -273,17 +269,65 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
   <section id="work" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head"><span class="num">03</span><h2>Selected work</h2></div>
+      <div class="cases">
+        <article class="case" aria-labelledby="case-suite">
+          <div>
+            <p class="kicker">Case study · ERP · Designer &amp; developer</p>
+            <h3 id="case-suite">Atma Suite</h3>
+            <p class="problem">Shops with several branches often track stock, sales and staff in notebooks and spreadsheets, and stop selling when the internet drops. Atma Suite puts the whole business in one system that keeps the till running.</p>
+            <h4>What I built</h4>
+            <ul class="built">
+              <li>A point of sale that keeps selling offline and syncs when the server is back.</li>
+              <li>FIFO inventory across stores, with transfers, replenishment requests and stock counts.</li>
+              <li>Purchases, invoices, expenses and sale returns.</li>
+              <li>HR with biometric attendance, leave, penalties and payroll preview.</li>
+              <li>Roles for managers, cashiers, storekeepers, accountants and auditors, with approval workflows and a full audit trail.</li>
+              <li>Runs in the cloud or on a local store server over Wi-Fi, with optional cloud backup.</li>
+            </ul>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>Vite</li><li>PWA</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Redis</li><li>Socket.IO</li><li>Docker</li></ul>
+          </div>
+          <div class="arch" role="img" aria-label="Architecture: React PWA for managers and POS, talking to a Node.js and Express API with role-based access and workflows, backed by PostgreSQL and Redis. Stores can run a local LAN server, and POS queues sales offline.">
+            <p class="cap">How it fits together</p>
+            <div class="node-row" aria-hidden="true"><div class="node">Manager</div><div class="node">POS</div><div class="node">HR</div></div>
+            <div class="node" aria-hidden="true"><b>React + TypeScript PWA</b><span>Offline sales queue</span></div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node dark" aria-hidden="true"><b>Node.js / Express API</b><span>Roles, approvals, audit log, strict mode</span></div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node" aria-hidden="true"><b>PostgreSQL · Redis</b><span>Live updates over Socket.IO</span></div>
+            <div class="node" aria-hidden="true"><b>Local store server</b><span>Works on store Wi-Fi, backs up to the cloud</span></div>
+          </div>
+        </article>
+
+        <article class="case" aria-labelledby="case-bika">
+          <div>
+            <p class="kicker">Case study · Logistics · Founder &amp; developer</p>
+            <h3 id="case-bika">BIKA</h3>
+            <p class="problem">Getting a parcel or a food order across Kano usually means calling a rider you know. BIKA sends each delivery to riders who are online, tracks it live and settles payment when it's done.</p>
+            <h4>What I built</h4>
+            <ul class="built">
+              <li>One Expo app for two roles: customers request and track deliveries; riders take jobs, deliver and see their earnings.</li>
+              <li>Live tracking and dispatch to online riders over Socket.IO, with rider locations held in Redis.</li>
+              <li>A fare calculator and a delivery state machine that runs from request to settlement.</li>
+              <li>Wallet top-ups and bank payouts through Flutterwave, settling both cash and wallet payments.</li>
+              <li>KYC documents and proof-of-delivery photos stored in Cloudflare R2; phone and Google sign-in.</li>
+              <li>An admin dashboard for riders, disputes, pricing, payouts and a live map, plus a dashboard for fleet providers.</li>
+            </ul>
+            <ul class="tags"><li>React Native</li><li>Expo</li><li>React</li><li>Node.js</li><li>PostgreSQL</li><li>Redis</li><li>Socket.IO</li><li>Flutterwave</li><li>Cloudflare R2</li></ul>
+          </div>
+          <div class="arch" role="img" aria-label="Architecture: an Expo mobile app for customers and riders, plus React admin and provider dashboards, share one API client and socket client, which talk to a Node.js and Express API backed by PostgreSQL and Redis, with Flutterwave for payments and Cloudflare R2 for files.">
+            <p class="cap">How it fits together</p>
+            <div class="node-row" aria-hidden="true"><div class="node">Mobile app</div><div class="node">Admin</div><div class="node">Provider</div></div>
+            <div class="node" aria-hidden="true"><b>Shared packages</b><span>API client, socket client, utilities</span></div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node dark" aria-hidden="true"><b>Node.js / Express API</b><span>Dispatch, fares, state machine, payouts</span></div>
+            <div class="down" aria-hidden="true">↓</div>
+            <div class="node" aria-hidden="true"><b>PostgreSQL · Redis</b><span>Rider locations and live dispatch</span></div>
+            <div class="node" aria-hidden="true"><b>Flutterwave · Cloudflare R2</b><span>Payments and file storage</span></div>
+          </div>
+        </article>
+      </div>
+
       <div class="grid">
-        <article class="card feature">
-          <h3>Atma Suite</h3>
-          <p>A multi-store ERP I designed and built: point of sale that keeps working offline, FIFO inventory, purchases, finance, HR and payroll, with approval workflows and a full audit trail. Each business runs as its own tenant, in the cloud or on a local store server.</p>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>PWA</li></ul>
-        </article>
-        <article class="card">
-          <h3>BIKA</h3>
-          <p>A delivery platform for Kano: customer and rider mobile app, admin and fleet dashboards, and live tracking.</p>
-          <ul class="tags"><li>React Native</li><li>Expo</li><li>Socket.IO</li><li>PostgreSQL</li></ul>
-        </article>
         <article class="card">
           <h3>AtmaStitch</h3>
           <p>A role-based platform for tailoring shops, where owners, managers and staff each get their own view. Also my final-year project.</p>
@@ -303,9 +347,69 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
     </div>
   </section>
 
+  <section id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>Experience</h2></div>
+      <div class="roles">
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Creator &amp; Developer</h3>
+            <p class="org">Atma Suite</p>
+            <ul>
+              <li>Designed and built a multi-store ERP with offline POS, inventory, finance, HR and payroll, from database to interface.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Founder &amp; Developer</h3>
+            <p class="org">BIKA Technologies Limited</p>
+            <ul>
+              <li>Building Kano's motorbike delivery platform: the mobile app, admin and provider dashboards, and the API behind them.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Chief Technology Officer</h3>
+            <p class="org">Sauki Singa Stores</p>
+            <ul>
+              <li>Develop the company's ERP system, covering purchasing, invoicing, suppliers, inventory, returns and weekly and monthly reports.</li>
+              <li>Converted a 1,114-row inventory export into a validated CSV import, with auto-generated unique SKUs, inferred categories and normalised units.</li>
+              <li>Found and fixed formula and date-logic errors across 970+ rows, and added colour-coded checks so problems are easy to spot.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Present</div>
+          <div>
+            <h3>Founder &amp; Lead Developer</h3>
+            <p class="org">AtmaStitch</p>
+            <ul>
+              <li>Built a role-based SaaS platform for tailoring businesses, with separate admin and staff interfaces and responsive dashboards.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Remote</div>
+          <div>
+            <h3>Front-End Developer</h3>
+            <p class="org">Freelance</p>
+            <ul>
+              <li>Built responsive websites and web interfaces for clients, including a complete storefront for a textile business.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="skills" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><span class="num">04</span><h2>Skills</h2></div>
+      <div class="sec-head"><span class="num">05</span><h2>Skills</h2></div>
       <div class="skills">
         <div><h3>Front end &amp; mobile</h3><ul><li>TypeScript &amp; JavaScript</li><li>React, Vite &amp; Tailwind</li><li>React Native (Expo)</li><li>PWAs &amp; offline sync</li><li>HTML5 &amp; CSS3</li></ul></div>
         <div><h3>Back end</h3><ul><li>Node.js &amp; Express</li><li>PostgreSQL &amp; Redis</li><li>REST APIs &amp; Socket.IO</li><li>JWT &amp; WebAuthn auth</li></ul></div>
@@ -317,7 +421,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 
   <section id="education" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head"><span class="num">05</span><h2>Education</h2></div>
+      <div class="sec-head"><span class="num">06</span><h2>Education</h2></div>
       <div class="edu">
         <article class="card">
           <h3>BSc Software Engineering</h3>
@@ -333,11 +437,14 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="num">06</span><h2>Contact</h2></div>
+      <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
       <div class="contact-grid">
         <div>
           <p class="big">Have a project in mind? Let's talk about it.</p>
-          <button class="btn primary" id="copy-email" type="button">Copy email address</button>
+          <div class="actions">
+            <a class="btn primary" href="https://wa.me/2349015975253">Message me on WhatsApp</a>
+            <button class="btn ghost" id="copy-email" type="button">Copy email address</button>
+          </div>
           <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
         </div>
         <dl>
