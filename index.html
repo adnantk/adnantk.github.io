@@ -32,11 +32,18 @@
   --ink:#1B2133;
   --muted:#545C70;
   --line:#DADDE5;
+  --tag:#EEF0F5;
+  --node-line:#16213F;
+  --node-strong:#16213F;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#0E1428;--card:#161E38;--ink:#E7EAF3;--muted:#A9B1C7;--line:#2A3558;--saffron-ink:#FFA24D;--tag:#222C4D;--node-line:#4A5A8A;--node-strong:#2B3D73;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0E1428;--card:#161E38;--ink:#E7EAF3;--muted:#A9B1C7;--line:#2A3558;--saffron-ink:#FFA24D;--tag:#222C4D;--node-line:#4A5A8A;--node-strong:#2B3D73;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
@@ -59,7 +66,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 .hero{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;
   background:repeating-radial-gradient(circle, rgba(255,255,255,0.07) 0 2px, transparent 2px 26px);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:72px;position:relative}
+.hero .wrap.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:56px;position:relative}
 .eyebrow{font-family:var(--mono);font-size:14px;color:var(--saffron);letter-spacing:0.02em;margin:0 0 18px}
 .hero h1{font-size:clamp(42px,6.2vw,76px);font-weight:800;letter-spacing:-0.025em}
 .hero h1 em{font-style:normal;color:var(--saffron)}
@@ -107,7 +114,7 @@ section{padding:72px 0}
 .card.feature p{color:#D7DCEA}
 .card.wide{grid-column:span 3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;list-style:none;padding-left:0}
-.tags li{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:999px;background:#EEF0F5;color:var(--muted)}
+.tags li{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--tag);color:var(--muted)}
 .card.feature .tags li{background:rgba(255,255,255,0.1);color:#E4E8F3}
 
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -127,13 +134,18 @@ section{padding:72px 0}
 .contact dd a{color:#fff}
 .copy-note{font-size:14px;color:var(--saffron);min-height:1.4em;margin:10px 0 0}
 
+/* Stats */
+.stats{list-style:none;margin:0;padding:24px 0 44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid rgba(255,255,255,0.14);position:relative}
+.stats b{display:block;font-family:var(--display);font-size:clamp(32px,3.8vw,44px);font-weight:800;color:var(--saffron);font-variant-numeric:tabular-nums;line-height:1;margin-bottom:6px}
+.stats span{color:#C9D1E6;font-size:14.5px;line-height:1.4;display:block}
+
 /* Skip link */
 .skip{position:absolute;left:16px;top:-60px;background:var(--saffron);color:var(--indigo);padding:10px 16px;border-radius:8px;font-weight:600;z-index:10;text-decoration:none}
 .skip:focus{top:12px}
 
 /* Services */
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.service{border-top:3px solid var(--indigo);padding-top:16px}
+.service{border-top:3px solid var(--node-line);padding-top:16px}
 .service .n{font-family:var(--mono);font-size:13px;color:var(--saffron-ink)}
 .service h3{font-size:20px;font-weight:700;margin:6px 0 8px}
 .service p{margin:0;color:var(--muted);font-size:15.5px}
@@ -150,10 +162,10 @@ section{padding:72px 0}
 .built li::before{content:"";position:absolute;left:0;top:0.62em;width:9px;height:9px;border-radius:2px;background:var(--saffron)}
 .arch{display:flex;flex-direction:column;gap:6px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
 .arch .cap{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 6px}
-.node{border:1.5px solid var(--indigo);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.35;background:var(--card)}
+.node{border:1.5px solid var(--node-line);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.35;background:var(--card)}
 .node b{display:block;font-weight:600}
 .node span{color:var(--muted);font-size:13.5px}
-.node.dark{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.node.dark{background:var(--node-strong);color:#fff;border-color:var(--node-strong)}
 .node.dark span{color:#C9D1E6}
 .node-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .node-row .node{padding:8px;text-align:center;font-size:13.5px}
@@ -170,7 +182,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 @media (prefers-reduced-motion: reduce){.rise{animation:none}html{scroll-behavior:auto}}
 
 @media (max-width:900px){
-  .hero .wrap,.about,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap.top,.about,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .portrait{order:-1;width:min(300px,100%)}
   .code{margin:-40px 0 0 0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -183,6 +195,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
   body{font-size:16px}
   .wrap{padding:0 18px}
   .grid,.edu,.services{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case{padding:20px}
   .card.feature,.card.wide{grid-column:auto}
   .role{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -210,14 +223,14 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap top">
       <div>
         <p class="eyebrow rise d1">Kano, Nigeria · Open to remote freelance work</p>
         <h1 class="rise d2">Adnan Tukur Muhammad. I build <em>full-stack</em> web and mobile apps.</h1>
         <p class="lede rise d3">Four years building ERPs, SaaS products and delivery platforms with React, TypeScript, Node.js and PostgreSQL, from the database to the app in a shop owner's or rider's hand.</p>
         <div class="actions rise d4">
           <a class="btn primary" href="#contact">Get in touch</a>
-          <a class="btn ghost" href="#work">See my work</a>
+          <a class="btn ghost" href="Adnan-Tukur-Muhammad-CV.pdf" download>Download CV (PDF)</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/adnan-tukur-571560271">LinkedIn</a>
         </div>
       </div>
@@ -226,11 +239,20 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
         <pre class="code rise d5" aria-label="Profile summary written as a JavaScript object"><span class="k">const</span> atma = {
   role: <span class="s">"Full-stack developer"</span>,
   based: <span class="s">"Kano · WAT (UTC+1)"</span>,
-  stack: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>, <span class="s">"Postgres"</span>],
-  built: [<span class="s">"Atma Suite"</span>, <span class="s">"BIKA"</span>, <span class="s">"AtmaStitch"</span>],
+  db: <span class="s">"PostgreSQL"</span>,
+  stack: [<span class="s">"TypeScript"</span>, <span class="s">"React"</span>, <span class="s">"Node"</span>],
+  built: [<span class="s">"Atma Suite"</span>, <span class="s">"BIKA"</span>],
   available: <span class="b">true</span>,
 };</pre>
       </div>
+    </div>
+    <div class="wrap">
+      <ul class="stats rise d5" aria-label="By the numbers">
+        <li><b>4 yrs</b><span>building software for real businesses</span></li>
+        <li><b>52</b><span>API modules in Atma Suite</span></li>
+        <li><b>3 apps</b><span>on one shared API in BIKA</span></li>
+        <li><b>598</b><span>automated test files across Atma Suite and BIKA</span></li>
+      </ul>
     </div>
   </div>
 
@@ -444,6 +466,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
           <div class="actions">
             <a class="btn primary" href="https://wa.me/2349015975253">Message me on WhatsApp</a>
             <button class="btn ghost" id="copy-email" type="button">Copy email address</button>
+            <a class="btn ghost" href="Adnan-Tukur-Muhammad-CV.pdf" download>Download CV</a>
           </div>
           <p class="copy-note" id="copy-note" role="status" aria-live="polite"></p>
         </div>
@@ -460,13 +483,14 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Adnan Tukur Muhammad</span>
+    <span>© <span id="yr">2026</span> Adnan Tukur Muhammad</span>
     <span>Built by hand in HTML, CSS and JavaScript</span>
   </div>
 </footer>
 
 <script>
 (function(){
+  try{document.getElementById('yr').textContent=new Date().getFullYear();}catch(e){}
   var btn=document.getElementById('copy-email');
   var note=document.getElementById('copy-note');
   var email='adnantukur04@gmail.com';
