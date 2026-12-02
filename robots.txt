@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adnantk.github.io/sitemap.xml
