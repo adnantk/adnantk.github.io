@@ -613,6 +613,13 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
     },{rootMargin:'-30% 0px -60% 0px'});
     Object.keys(links).forEach(function(id){var el=document.getElementById(id); if(el)spy.observe(el);});
     ['.hero','#about'].forEach(function(q){var el=document.querySelector(q); if(el)spy.observe(el);});
+    /* At the very bottom the short Contact section never reaches the middle band, so mark it directly */
+    window.addEventListener('scroll',function(){
+      if(links.contact&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){
+        Object.keys(links).forEach(function(k){links[k].classList.remove('active');links[k].removeAttribute('aria-current');});
+        links.contact.classList.add('active'); links.contact.setAttribute('aria-current','true');
+      }
+    },{passive:true});
   }
 
   /* Count the hero numbers up once on load (they render final without script) */
