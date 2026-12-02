@@ -180,6 +180,37 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise .7s var(--ease-out) both}
 .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.4s}.d5{animation-delay:.55s}
+/* Scroll progress (scroll-driven, no script) */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--saffron);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+@supports (animation-timeline: scroll()){
+  .progress{animation:progress-grow linear both;animation-timeline:scroll(root)}
+}
+@keyframes progress-grow{to{transform:scaleX(1)}}
+
+/* Sticky nav with active-section underline */
+.nav{position:sticky;top:0;z-index:15}
+.nav a.link{position:relative;padding:4px 0}
+.nav a.link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--saffron);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease-out)}
+.nav a.link.active{color:#fff}
+.nav a.link.active::after{transform:scaleX(1)}
+@media (hover: hover) and (pointer: fine){.nav a.link:hover::after{transform:scaleX(1)}}
+
+/* Ambient dye-pit rings in the hero */
+.hero::before{animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1) rotate(0deg)}to{transform:scale(1.08) rotate(8deg)}}
+
+/* Headline words */
+.hero h1 .w{display:inline-block;animation:rise .7s var(--ease-out) both;animation-delay:calc(120ms + var(--i) * 45ms)}
+
+/* Code card lines type in, then a caret blinks */
+.code .ln{display:block;animation:line-in .4s var(--ease-out) both;animation-delay:calc(700ms + var(--i) * 90ms)}
+@keyframes line-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.caret{display:inline-block;width:8px;height:1.1em;vertical-align:-0.2em;background:var(--saffron);margin-left:2px;animation:blink 1s steps(1) 1.6s 6 both}
+@keyframes blink{50%{opacity:0}}
+
+/* Parallax layers move with the pointer (script sets translate) */
+.portrait .disc,.portrait .code{will-change:translate}
+
 /* Scroll reveal: only elements below the fold at load get .pre (set by script), so the first frame is complete */
 .pre{opacity:0;transform:translateY(18px)}
 .reveal{transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0ms)}
@@ -202,7 +233,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 }
 
 @media (prefers-reduced-motion: reduce){
-  .rise{animation:none}
+  .rise,.hero h1 .w,.code .ln,.hero::before,.caret{animation:none}
   html{scroll-behavior:auto}
   .pre{transform:none}
   .reveal{transition:opacity .3s ease}
@@ -235,6 +266,7 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 <body>
 
 <a class="skip" href="#about">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">Atma<span>.</span></a>
@@ -519,6 +551,69 @@ footer .wrap{padding-top:22px;padding-bottom:28px;display:flex;justify-content:s
 <script>
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Split the headline into words for a staggered entrance */
+  if(!reduce){
+    var h1=document.querySelector('.hero h1'), i=0;
+    var split=function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          var frag=document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if(!part)return;
+            if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
+            var w=document.createElement('span'); w.className='w'; w.style.setProperty('--i',i++); w.textContent=part; frag.appendChild(w);
+          });
+          node.replaceChild(frag,n);
+        }else if(n.nodeType===1){split(n);}
+      });
+    };
+    if(h1){h1.classList.remove('rise','d2'); split(h1);}
+
+    /* Code card: one span per line, then a caret */
+    var code=document.querySelector('.code');
+    if(code){
+      var lines=code.innerHTML.split('\n');
+      code.innerHTML=lines.map(function(l,k){return '<span class="ln" style="--i:'+k+'">'+(l||' ')+(k===lines.length-1?'<span class="caret" aria-hidden="true"></span>':'')+'</span>';}).join('');
+    }
+  }
+
+  /* Pointer parallax on the portrait and code card, eased toward the target each frame */
+  if(!reduce&&finePointer){
+    var hero=document.querySelector('.hero'), disc=document.querySelector('.portrait .disc'), card=document.querySelector('.portrait .code');
+    var tx=0,ty=0,cx=0,cy=0,running=false;
+    var step=function(){
+      cx+=(tx-cx)*0.08; cy+=(ty-cy)*0.08;
+      disc.style.translate=(cx*10).toFixed(2)+'px '+(cy*10).toFixed(2)+'px';
+      card.style.translate=(cx*-16).toFixed(2)+'px '+(cy*-12).toFixed(2)+'px';
+      if(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001){requestAnimationFrame(step);}else{running=false;}
+    };
+    var kick=function(){if(!running){running=true;requestAnimationFrame(step);}};
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width*2-1; ty=(e.clientY-r.top)/r.height*2-1; kick();
+    });
+    hero.addEventListener('pointerleave',function(){tx=0;ty=0;kick();});
+  }
+
+  /* Underline the nav link for the section on screen */
+  if('IntersectionObserver' in window){
+    var links={};
+    document.querySelectorAll('.nav a.link').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting&&!links[e.target.id]){
+          Object.keys(links).forEach(function(k){links[k].classList.remove('active');links[k].removeAttribute('aria-current');});
+        }else if(e.isIntersecting){
+          Object.keys(links).forEach(function(k){links[k].classList.remove('active');links[k].removeAttribute('aria-current');});
+          links[e.target.id].classList.add('active'); links[e.target.id].setAttribute('aria-current','true');
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id); if(el)spy.observe(el);});
+    ['.hero','#about'].forEach(function(q){var el=document.querySelector(q); if(el)spy.observe(el);});
+  }
 
   /* Count the hero numbers up once on load (they render final without script) */
   if(!reduce){
